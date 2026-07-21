@@ -1,0 +1,49 @@
+# Central pipeline configuration. Nothing secret lives here — see .env for API keys.
+
+# --- LLM models per agent role, via OpenRouter -----------------------------
+# Model slugs below are placeholders. OpenRouter's catalog changes; verify the
+# exact current slug (e.g. "anthropic/claude-sonnet-4.5", "openai/gpt-5-mini")
+# at https://openrouter.ai/models before running for real.
+models:
+  strong: "deepseek/deepseek-v4-pro"   # outline, drafting, editor — quality matters most
+  cheap: "deepseek/deepseek-v4-flash"     # keyword, semantic_seo, eeat, ai_optimization, qa
+  fact_check: "x-ai/grok-4.5" # fact-check verdicts (paired with DataForSEO search results)
+
+  agent_overrides:
+    keyword_agent: cheap
+    semantic_seo_agent: cheap
+    outline_agent: strong
+    drafting_agent: strong
+    eeat_agent: cheap
+    ai_optimization_agent: cheap
+    fact_check_agent: fact_check
+    editor_agent: strong
+    qa_agent: cheap
+
+# --- Critique / revision loop -----------------------------------------------
+critique_loop:
+  max_iterations: 2       # soft default
+  hard_cap_iterations: 3  # never exceed this regardless of config, to bound cost
+  score_threshold: 85     # both E-E-A-T overall_score and citability_score must reach this
+  min_score_delta: 2      # stop early if an iteration improves either score by less than this
+
+# --- Fact-checking -----------------------------------------------------------
+fact_check:
+  enabled: true
+  max_claims_per_iteration: 8   # cap cost/time if the draft has many flagged claims
+  search_provider: "dataforseo" # reuses dataforseo/serp.py — no separate search API key needed
+
+# --- DataForSEO research parameters ------------------------------------------
+research:
+  competitor_url_sample_size: 3   # how many top organic URLs to fetch content for
+  paa_click_depth: 2
+  cache_ttl_days: 7
+
+# --- Locale defaults (overridable via CLI flags) ------------------------------
+locale:
+  location_name: "United Arab Emirates"
+  language_code: "en"
+
+# --- Output ---------------------------------------------------------------
+output:
+  base_dir: "output"

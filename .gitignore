@@ -1,0 +1,28 @@
+# --- Secrets (NEVER commit) ---
+.env
+.env.local
+.env.*.local
+
+# --- Generated output & caches ---
+output/
+**/dataforseo_cache/
+
+# --- Local author/brand context (may contain private info) ---
+author_context.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
